@@ -1,0 +1,21 @@
+# Roadvisor public files
+
+This repo holds the public files of the Roadvisor app. GitHub Pages serves them.
+
+| File | Address |
+| :--- | :--- |
+| `fuel.json` | https://roadvisor-app.github.io/fuel.json |
+
+`fuel.json` holds the UAE fuel prices per month, in AED per litre:
+
+```json
+{
+  "schema": 1,
+  "months": [
+    { "month": "2026-11", "super98": 4.16, "special95": 4.04, "eplus91": 3.97, "diesel": 4.75 }
+  ]
+}
+```
+
+Rules: oldest month first, each month once, prices from 0.50 to 15.00,
+at most one month ahead, at most 10 KB. The app ignores a file that breaks a rule.

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "months": [
+    { "month": "2026-10", "super98": 4.40, "special95": 4.28, "eplus91": 4.21, "diesel": 4.80 },
+    { "month": "2026-11", "super98": 4.16, "special95": 4.04, "eplus91": 3.97, "diesel": 4.75 }
+  ]
+}
