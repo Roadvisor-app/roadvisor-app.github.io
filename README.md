@@ -5,6 +5,7 @@ This repo holds the public files of the Roadvisor app. GitHub Pages serves them.
 | File | Address |
 | :--- | :--- |
 | `fuel.json` | https://roadvisor-app.github.io/fuel.json |
+| `privacy.html` | https://roadvisor-app.github.io/privacy.html (the privacy policy of the app, in English, Arabic and Urdu) |
 
 `fuel.json` holds the UAE fuel prices per month, in AED per litre:
 
