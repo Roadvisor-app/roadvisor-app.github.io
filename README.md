@@ -4,6 +4,8 @@ This repo holds the public files of the Roadvisor app. GitHub Pages serves them.
 
 | File | Address |
 | :--- | :--- |
+| `index.html` | https://roadvisor-app.github.io/ (start page, linked from the App Store) |
+| `app-ads.txt` | https://roadvisor-app.github.io/app-ads.txt (proves to Google AdMob that the ads are ours) |
 | `fuel.json` | https://roadvisor-app.github.io/fuel.json |
 | `privacy.html` | https://roadvisor-app.github.io/privacy.html (the privacy policy of the app, in English, Arabic and Urdu) |
 
