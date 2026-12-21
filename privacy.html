@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy</title>
+<title>Roadvisor: privacy policy</title>
+<meta name="theme-color" content="#e4572e">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 720px; padding: 16px; }
-  nav { display: flex; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #8884; }
-  section { padding-top: 16px; border-bottom: 1px solid #8884; }
-  h1 { font-size: 1.6em; }
-  h2 { font-size: 1.15em; margin-top: 1.6em; }
+  header { background: #e4572e; }
+  .text { max-width: 800px; padding-bottom: 80px; }
+  section { padding-block: 40px 48px; border-bottom: 2px solid #d5d9e6; }
+  section:last-child { border: 0; }
+  section h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px; }
+  section h2 { font-size: 1.375rem; line-height: 1.4; letter-spacing: 0; margin: 36px 0 8px; }
+  section:is([lang="ar"], [lang="ur"], [lang="hi"]) h1 { letter-spacing: 0; line-height: 1.4; }
+  section p + p, section li + li { margin-top: 10px; }
+  section ul { padding-inline-start: 1.3em; margin-block: 10px; }
+  section :is(p, li) { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<nav><a href="#en">English</a><a href="#ar">العربية</a><a href="#ur">اردو</a><a href="#hi">हिन्दी</a></nav>
+<header><div class="bar wrap">
+<a class="brand" href="./"><img src="assets/icon.svg" width="40" height="40" alt=""><span>Roadvisor</span></a>
+<nav class="languages"><a href="#en" lang="en">English</a><a href="#ar" lang="ar">العربية</a><a href="#ur" lang="ur">اردو</a><a href="#hi" lang="hi">हिन्दी</a></nav>
+</div></header>
+<main class="wrap text">
 <section id="en" lang="en" dir="ltr">
 <h1>Privacy policy</h1>
 <p>Last updated: 14 December 2026</p>
@@ -339,5 +350,6 @@
 <h2>बदलाव</h2>
 <p>अगर यह पॉलिसी बदलती है, तो हम इसे यहाँ अपडेट करेंगे और ऊपर की तारीख़ बदल देंगे।</p>
 </section>
+</main>
 </body>
 </html>
