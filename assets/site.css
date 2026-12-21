@@ -141,6 +141,12 @@ tr > :nth-child(3) { width: 26%; background: #fdf0dc; }
 thead tr > :nth-child(3) { border-radius: 20px 20px 0 0; background: var(--gold); }
 tbody tr:last-child > :nth-child(3) { border-radius: 0 0 20px 20px; }
 
+/* Questions and answers */
+.faq { padding-block: clamp(56px, 7vw, 100px); }
+.answers-list { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(32px, 6vw, 96px); margin-top: 44px; }
+.answers-list h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.4; }
+.answers-list p { margin-top: 6px; max-width: 36em; }
+
 /* Data, sources */
 .trust { background: var(--mist); padding-block: clamp(56px, 7vw, 100px); }
 .trust-lead p { margin-top: 16px; max-width: 36em; font-size: 1.25rem; }
@@ -162,7 +168,7 @@ footer .button { margin-top: 34px; }
 @media (max-width: 860px) {
   .hero { min-height: 0; }
   .bar { padding-block: 16px; }
-  .hero-main, .quiz, .split, .pro, .fine { grid-template-columns: minmax(0, 1fr); }
+  .hero-main, .quiz, .split, .pro, .fine, .answers-list { grid-template-columns: minmax(0, 1fr); }
   .hero-text { padding-block: 16px 0; }
   .hero-text p { font-size: 1.0625rem; margin-top: 18px; }
   .get { margin-top: 26px; }

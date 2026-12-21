@@ -1,0 +1,5 @@
+# Everyone may read this website, AI tools too.
+User-agent: *
+Allow: /
+
+Sitemap: https://roadvisor-app.github.io/sitemap.xml

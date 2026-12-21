@@ -1,0 +1,43 @@
+# Roadvisor
+
+> Roadvisor is an app for drivers in the United Arab Emirates. It helps you prepare for the UAE driving theory test. After the test, it keeps your car's dates, service and fuel prices in one place.
+
+## Questions and answers
+
+### How do I practice for the UAE driving theory test?
+
+Roadvisor has mock exams, more than 260 practice questions in 10 topics, 76 road signs, 26 hazard perception videos and a yard test guide. Every question has an explanation.
+
+### What does the mock exam look like?
+
+The mock exam in the app has 35 questions in 30 minutes. The pass mark is 28.
+
+### Which emirates does the app cover?
+
+The theory questions and license steps cover Dubai, Abu Dhabi and Sharjah.
+
+### Which languages does the app have?
+
+English, Arabic, Urdu and Hindi.
+
+### Is Roadvisor free?
+
+Yes, you can download and use it for free with ads. Roadvisor Pro is one payment, not a subscription. It removes the ads and adds more functions.
+
+### Can I get it for iPhone and Android?
+
+Roadvisor is in the App Store for iPhone and iPad. The Android version is in testing and will follow.
+
+### Is Roadvisor an official government app?
+
+No. Roadvisor is an independent app. It is not connected to or approved by RTA Dubai, SRTA Sharjah, Abu Dhabi Police or ITC.
+
+## Links
+
+- [App Store](https://apps.apple.com/app/id6846510449): download for iPhone and iPad
+- [Website, English](https://roadvisor-app.github.io/)
+- [Website, Arabic](https://roadvisor-app.github.io/ar/)
+- [Website, Urdu](https://roadvisor-app.github.io/ur/)
+- [Website, Hindi](https://roadvisor-app.github.io/hi/)
+- [Privacy policy](https://roadvisor-app.github.io/privacy.html)
+- Contact: roadvisor.app@gmail.com
