@@ -48,9 +48,19 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest?.('a');
   if (!link) return;
   if (link.dataset.store) count(`download_${link.dataset.store}`, { button_place: link.closest('footer') ? 'bottom' : 'top' });
-  else if (link.closest('.languages') && link.lang !== document.documentElement.lang) count(`language_to_${link.lang}`);
+  else if (link.closest('.languages') && link.lang !== document.documentElement.lang) {
+    // The next page sends it, because the browser can drop it when this page closes.
+    if (on) try { sessionStorage.setItem('language', link.lang); } catch { /* private window */ }
+  }
 });
 document.addEventListener('quiz', (e) => count(e.detail));
 
-if (place.get() === 'yes') start();
+if (place.get() === 'yes') {
+  start();
+  try {
+    const language = sessionStorage.getItem('language');
+    sessionStorage.removeItem('language');
+    if (language === document.documentElement.lang) count(`language_to_${language}`);
+  } catch { /* private window */ }
+}
 else if (place.get() !== 'no') bar.hidden = false;
