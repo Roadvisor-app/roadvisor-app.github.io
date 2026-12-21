@@ -29,6 +29,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
+<script src="assets/stats.js" type="module"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://roadvisor-app.github.io/#website","name":"Roadvisor","url":"https://roadvisor-app.github.io/","inLanguage":["en","ar","ur","hi"],"publisher":{"@id":"https://roadvisor-app.github.io/#publisher"}},{"@type":"Organization","@id":"https://roadvisor-app.github.io/#publisher","name":"Roadvisor","url":"https://roadvisor-app.github.io/","logo":"https://roadvisor-app.github.io/assets/icon-180.png","email":"roadvisor.app@gmail.com","sameAs":["https://apps.apple.com/app/id6846510449"]},{"@type":"MobileApplication","@id":"https://roadvisor-app.github.io/#app","name":"Roadvisor","url":"https://roadvisor-app.github.io/","description":"Pass your UAE driving theory test, then keep your car's dates, service and fuel prices in one place. English, Arabic, Urdu or Hindi. No account needed.","applicationCategory":"EducationalApplication","operatingSystem":"iOS","inLanguage":["en","ar","ur","hi"],"installUrl":"https://apps.apple.com/app/id6846510449","image":"https://roadvisor-app.github.io/assets/icon-180.png","screenshot":["https://roadvisor-app.github.io/assets/shots/en-home.webp","https://roadvisor-app.github.io/assets/shots/en-exam.webp","https://roadvisor-app.github.io/assets/shots/en-results.webp","https://roadvisor-app.github.io/assets/shots/en-driving.webp","https://roadvisor-app.github.io/assets/shots/en-service.webp","https://roadvisor-app.github.io/assets/shots/en-emergency.webp"],"featureList":["Mock exam","Practice by topic","Yard test guide","76 road signs, explained simply, with flashcards","Documents","Service","Fuel prices","Emergency"],"areaServed":{"@type":"Country","name":"United Arab Emirates"},"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"publisher":{"@id":"https://roadvisor-app.github.io/#publisher"}},{"@type":"FAQPage","@id":"https://roadvisor-app.github.io/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Roadvisor?","acceptedAnswer":{"@type":"Answer","text":"Roadvisor is an app for drivers in the United Arab Emirates. It helps you prepare for the UAE driving theory test. After the test, it keeps your car's dates, service and fuel prices in one place."}},{"@type":"Question","name":"How do I practice for the UAE driving theory test?","acceptedAnswer":{"@type":"Answer","text":"Roadvisor has mock exams, more than 260 practice questions in 10 topics, 76 road signs, 26 hazard perception videos and a yard test guide. Every question has an explanation."}},{"@type":"Question","name":"What does the mock exam look like?","acceptedAnswer":{"@type":"Answer","text":"The mock exam in the app has 35 questions in 30 minutes. The pass mark is 28."}},{"@type":"Question","name":"Which emirates does the app cover?","acceptedAnswer":{"@type":"Answer","text":"The theory questions and license steps cover Dubai, Abu Dhabi and Sharjah."}},{"@type":"Question","name":"Which languages does the app have?","acceptedAnswer":{"@type":"Answer","text":"English, Arabic, Urdu and Hindi."}},{"@type":"Question","name":"Is Roadvisor free?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can download and use it for free with ads. Roadvisor Pro is one payment, not a subscription. It removes the ads and adds more functions."}},{"@type":"Question","name":"Can I get it for iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Roadvisor is in the App Store for iPhone and iPad. The Android version is in testing and will follow."}},{"@type":"Question","name":"Is Roadvisor an official government app?","acceptedAnswer":{"@type":"Answer","text":"No. Roadvisor is an independent app. It is not connected to or approved by RTA Dubai, SRTA Sharjah, Abu Dhabi Police or ITC."}}]}]}</script>
 </head>
 <body>
@@ -41,7 +42,7 @@
 <div class="hero-text">
 <h1>From theory test to car care</h1>
 <p>Pass your UAE driving theory test, then keep your car's dates, service and fuel prices in one place. English, Arabic, Urdu or Hindi. No account needed.</p>
-<div class="get"><a class="button" href="https://apps.apple.com/app/id6846510449">Download for iPhone</a><div class="scan"><img src="assets/qr.svg" width="88" height="88" alt=""><span>Scan with your iPhone camera</span></div></div>
+<div class="get"><a class="button" data-store="iphone" href="https://apps.apple.com/app/id6846510449">Download for iPhone</a><div class="scan"><img src="assets/qr.svg" width="88" height="88" alt=""><span>Scan with your iPhone camera</span></div></div>
 </div>
 <div class="pair">
 <div class="phone"><img src="assets/shots/en-home.webp" width="720" height="1458" alt="Learning" fetchpriority="high"></div>
@@ -145,9 +146,13 @@
 </main>
 <footer><div class="wrap">
 <h2>From theory test to car care</h2>
-<a class="button" href="https://apps.apple.com/app/id6846510449">Download for iPhone</a>
-<p class="links"><a href="privacy.html#en">Privacy policy</a><a href="mailto:roadvisor.app@gmail.com">roadvisor.app@gmail.com</a></p>
+<a class="button" data-store="iphone" href="https://apps.apple.com/app/id6846510449">Download for iPhone</a>
+<p class="links"><a href="privacy.html#en">Privacy policy</a><a href="mailto:roadvisor.app@gmail.com">roadvisor.app@gmail.com</a><button type="button" class="stats-change">Visitor statistics</button></p>
 <p class="independent">Roadvisor is an independent app. It does not represent any government entity.</p>
 </div></footer>
+<section id="stats" class="stats" data-id="G-N1KMG7HG90" aria-label="Visitor statistics" hidden>
+<p>May we count your visit with Google Analytics? It uses cookies and helps us make Roadvisor better. <a href="privacy.html#website-en">Privacy</a></p>
+<div><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">No</button></div>
+</section>
 </body>
 </html>

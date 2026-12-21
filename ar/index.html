@@ -29,6 +29,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
+<script src="../assets/stats.js" type="module"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://roadvisor-app.github.io/#website","name":"Roadvisor","url":"https://roadvisor-app.github.io/","inLanguage":["en","ar","ur","hi"],"publisher":{"@id":"https://roadvisor-app.github.io/#publisher"}},{"@type":"Organization","@id":"https://roadvisor-app.github.io/#publisher","name":"Roadvisor","url":"https://roadvisor-app.github.io/","logo":"https://roadvisor-app.github.io/assets/icon-180.png","email":"roadvisor.app@gmail.com","sameAs":["https://apps.apple.com/app/id6846510449"]},{"@type":"MobileApplication","@id":"https://roadvisor-app.github.io/#app","name":"Roadvisor","url":"https://roadvisor-app.github.io/ar/","description":"انجح في اختبار القيادة النظري في الإمارات، ثم تابع تواريخ سيارتك وصيانتها وأسعار الوقود في مكان واحد. متوفر بالعربية والإنجليزية والأردية والهندية، ودون الحاجة إلى حساب.","applicationCategory":"EducationalApplication","operatingSystem":"iOS","inLanguage":["en","ar","ur","hi"],"installUrl":"https://apps.apple.com/app/id6846510449","image":"https://roadvisor-app.github.io/assets/icon-180.png","screenshot":["https://roadvisor-app.github.io/assets/shots/ar-home.webp","https://roadvisor-app.github.io/assets/shots/ar-exam.webp","https://roadvisor-app.github.io/assets/shots/ar-results.webp","https://roadvisor-app.github.io/assets/shots/ar-driving.webp","https://roadvisor-app.github.io/assets/shots/ar-service.webp","https://roadvisor-app.github.io/assets/shots/ar-emergency.webp"],"featureList":["اختبار تجريبي","التدريب حسب الموضوع","دليل اختبار الساحة","76 إشارة مرور مشروحة ببساطة، مع بطاقات تعليمية","المستندات","الصيانة","أسعار الوقود","الطوارئ"],"areaServed":{"@type":"Country","name":"United Arab Emirates"},"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"publisher":{"@id":"https://roadvisor-app.github.io/#publisher"}},{"@type":"FAQPage","@id":"https://roadvisor-app.github.io/ar/#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"ما هو Roadvisor؟","acceptedAnswer":{"@type":"Answer","text":"Roadvisor تطبيق للسائقين في الإمارات العربية المتحدة. يساعدك على الاستعداد لاختبار القيادة النظري في الإمارات، وبعد الاختبار يجمع لك مواعيد سيارتك وصيانتها وأسعار الوقود في مكان واحد."}},{"@type":"Question","name":"كيف أتدرب على اختبار القيادة النظري في الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"يقدّم Roadvisor اختبارات تجريبية، وأكثر من 260 سؤالًا تدريبيًا في 10 مواضيع، و76 إشارة مرور، و26 فيديو لإدراك المخاطر، ودليلًا لاختبار الساحة. ولكل سؤال شرح."}},{"@type":"Question","name":"كيف يكون الاختبار التجريبي؟","acceptedAnswer":{"@type":"Answer","text":"يضم الاختبار التجريبي في التطبيق 35 سؤالًا خلال 30 دقيقة، ودرجة النجاح 28."}},{"@type":"Question","name":"ما الإمارات التي يشملها التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"تشمل الأسئلة النظرية وخطوات الرخصة دبي وأبوظبي والشارقة."}},{"@type":"Question","name":"ما لغات التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"العربية والإنجليزية والأردية والهندية."}},{"@type":"Question","name":"هل Roadvisor مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يمكنك تحميله واستخدامه مجانًا مع الإعلانات. أما Roadvisor Pro فهو دفعة واحدة وليس اشتراكًا، ويزيل الإعلانات ويضيف مزايا أخرى."}},{"@type":"Question","name":"هل يتوفر على iPhone وAndroid؟","acceptedAnswer":{"@type":"Answer","text":"يتوفر Roadvisor في App Store لأجهزة iPhone وiPad. نسخة Android قيد الاختبار وستصدر لاحقًا."}},{"@type":"Question","name":"هل Roadvisor تطبيق حكومي رسمي؟","acceptedAnswer":{"@type":"Answer","text":"لا. Roadvisor تطبيق مستقل، وليس مرتبطًا بهيئة الطرق والمواصلات في دبي أو هيئة الطرق والمواصلات في الشارقة أو شرطة أبوظبي أو مركز النقل المتكامل (ITC)، ولا معتمدًا منها."}}]}]}</script>
 </head>
 <body>
@@ -41,7 +42,7 @@
 <div class="hero-text">
 <h1>اجتز النظري واعتنِ بسيارتك</h1>
 <p>انجح في اختبار القيادة النظري في الإمارات، ثم تابع تواريخ سيارتك وصيانتها وأسعار الوقود في مكان واحد. متوفر بالعربية والإنجليزية والأردية والهندية، ودون الحاجة إلى حساب.</p>
-<div class="get"><a class="button" href="https://apps.apple.com/app/id6846510449">حمّل التطبيق على iPhone</a><div class="scan"><img src="../assets/qr.svg" width="88" height="88" alt=""><span>امسح الرمز بكاميرا iPhone</span></div></div>
+<div class="get"><a class="button" data-store="iphone" href="https://apps.apple.com/app/id6846510449">حمّل التطبيق على iPhone</a><div class="scan"><img src="../assets/qr.svg" width="88" height="88" alt=""><span>امسح الرمز بكاميرا iPhone</span></div></div>
 </div>
 <div class="pair">
 <div class="phone"><img src="../assets/shots/ar-home.webp" width="720" height="1458" alt="التعلّم" fetchpriority="high"></div>
@@ -145,9 +146,13 @@
 </main>
 <footer><div class="wrap">
 <h2>اجتز النظري واعتنِ بسيارتك</h2>
-<a class="button" href="https://apps.apple.com/app/id6846510449">حمّل التطبيق على iPhone</a>
-<p class="links"><a href="../privacy.html#ar">سياسة الخصوصية</a><a href="mailto:roadvisor.app@gmail.com">roadvisor.app@gmail.com</a></p>
+<a class="button" data-store="iphone" href="https://apps.apple.com/app/id6846510449">حمّل التطبيق على iPhone</a>
+<p class="links"><a href="../privacy.html#ar">سياسة الخصوصية</a><a href="mailto:roadvisor.app@gmail.com">roadvisor.app@gmail.com</a><button type="button" class="stats-change">إحصاءات الزيارات</button></p>
 <p class="independent">Roadvisor تطبيق مستقل، ولا يمثّل أي جهة حكومية.</p>
 </div></footer>
+<section id="stats" class="stats" data-id="G-N1KMG7HG90" aria-label="إحصاءات الزيارات" hidden>
+<p>هل تسمح لنا باحتساب زيارتك عبر Google Analytics؟ تُستخدم ملفات تعريف الارتباط (الكوكيز)، ويساعدنا ذلك على تحسين Roadvisor. <a href="../privacy.html#website-ar">الخصوصية</a></p>
+<div><button type="button" data-answer="yes">نعم</button><button type="button" data-answer="no">لا</button></div>
+</section>
 </body>
 </html>

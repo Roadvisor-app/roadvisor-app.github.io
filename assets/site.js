@@ -33,11 +33,16 @@ function show(focus) {
   if (focus) answers.firstChild.focus({ preventScroll: true });
 }
 
+// For the visitor statistics (stats.js).
+const tell = (name) => document.dispatchEvent(new CustomEvent('quiz', { detail: name }));
+
 function pick(i) {
   const q = data.questions[index];
+  if (index === 0) tell('quiz_start');
   const right = i === 0;
   const last = index === data.questions.length - 1;
   if (right) score += 1;
+  if (last) { tell('quiz_finish'); tell(`quiz_score_${score}`); }
   box.dataset.mood = right ? 'right' : 'wrong';
   for (const b of answers.children) {
     b.disabled = true;

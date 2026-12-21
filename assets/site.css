@@ -162,6 +162,16 @@ footer .button { margin-top: 34px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 72px; font-weight: 700; }
 .independent { margin-top: 10px; font-weight: 700; }
 
+/* The question about visitor statistics */
+.stats-change { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.stats { position: fixed; z-index: 10; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 16px 32px; padding: 18px clamp(20px, 4vw, 48px); background: var(--navy); color: #fff; border-top: 5px solid #fff; }
+.stats[hidden] { display: none; }
+.stats p { max-width: 46em; line-height: 1.5; }
+.stats div { display: flex; gap: 12px; }
+.stats button { min-width: 96px; padding: 12px 22px; border: 0; border-radius: 14px; background: #fff; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+.stats button:hover { background: var(--mist); }
+.stats :focus-visible { outline-color: var(--gold); }
+
 @media (max-width: 1080px) {
   .scan { display: none; }
 }
@@ -194,4 +204,6 @@ footer .button { margin-top: 34px; }
   .sos-box .phone { order: 1; height: 330px; max-width: 270px; margin-top: 32px; }
   .wall { grid-template-columns: repeat(8, 1fr); gap: 22px; width: 760px; margin-top: 36px; margin-inline-start: calc(50vw - 380px); }
   .links { margin-top: 52px; }
+  .stats { flex-direction: column; align-items: stretch; padding-block: 14px; font-size: .9375rem; }
+  .stats button { flex: 1; }
 }
