@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://roadvisor-app.github.io/sitemap.xml
+Sitemap: https://roadvisor-app.github.io/sitemap-pages.xml
