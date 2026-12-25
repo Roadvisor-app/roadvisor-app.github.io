@@ -2,19 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://roadvisor-app.github.io/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/theory-test/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/driving-test/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://roadvisor-app.github.io/ar/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/ar/theory-test/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/ar/driving-test/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://roadvisor-app.github.io/ur/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/ur/theory-test/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/ur/driving-test/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://roadvisor-app.github.io/hi/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/hi/theory-test/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://roadvisor-app.github.io/hi/driving-test/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://roadvisor-app.github.io/privacy.html</loc>

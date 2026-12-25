@@ -39,5 +39,13 @@ No. Roadvisor is an independent app. It is not connected to or approved by RTA D
 - [Website, Arabic](https://roadvisor-app.github.io/ar/)
 - [Website, Urdu](https://roadvisor-app.github.io/ur/)
 - [Website, Hindi](https://roadvisor-app.github.io/hi/)
+- [How to pass the UAE driving theory test](https://roadvisor-app.github.io/theory-test/): What happens in the driving theory test in Dubai, Abu Dhabi and Sharjah, how to prepare, and where to book. With 5 free practice questions.
+- [كيف تجتاز الاختبار النظري للقيادة في الإمارات؟](https://roadvisor-app.github.io/ar/theory-test/): كيف تجتاز امتحان القيادة النظري في دبي وأبوظبي والشارقة: ماذا يحدث في الاختبار، وكيف تستعد له، وروابط حجز الموعد الرسمية، مع 5 أسئلة تدريبية مجانية.
+- [یو اے ای کا ڈرائیونگ تھیوری ٹیسٹ کیسے پاس کریں؟](https://roadvisor-app.github.io/ur/theory-test/): دبئی، ابوظبی اور شارجہ میں ڈرائیونگ تھیوری ٹیسٹ کیسا ہوتا ہے، تیاری کیسے کریں اور بکنگ کہاں کریں۔ 5 مفت مشقی سوالوں کے ساتھ۔
+- [UAE का ड्राइविंग थ्योरी टेस्ट कैसे पास करें?](https://roadvisor-app.github.io/hi/theory-test/): दुबई, अबू धाबी और शारजाह में ड्राइविंग थ्योरी टेस्ट कैसा होता है, तैयारी कैसे करें और बुकिंग कहाँ करें। 5 फ़्री प्रैक्टिस सवालों के साथ।
+- [The practical driving test in the UAE: yard and road](https://roadvisor-app.github.io/driving-test/): The practical driving test for a car licence in Dubai, Abu Dhabi and Sharjah: the parts of the yard test, what the examiner checks on the road, and common mistakes.
+- [اختبار القيادة العملي في الإمارات: الساحة والطريق](https://roadvisor-app.github.io/ar/driving-test/): اختبار رخصة القيادة الخاصة في دبي وأبوظبي والشارقة: أجزاء اختبار الساحة، وما يراقبه الفاحص في اختبار الطريق، والأخطاء الشائعة.
+- [یو اے ای کا عملی ڈرائیونگ ٹیسٹ: یارڈ اور روڈ](https://roadvisor-app.github.io/ur/driving-test/): دبئی، ابوظبی اور شارجہ میں کار لائسنس کا عملی ڈرائیونگ ٹیسٹ: یارڈ ٹیسٹ کے حصے، سڑک پر ایگزامنر کیا دیکھتا ہے، اور عام غلطیاں۔
+- [UAE का प्रैक्टिकल ड्राइविंग टेस्ट: यार्ड और रोड](https://roadvisor-app.github.io/hi/driving-test/): दुबई, अबू धाबी और शारजाह में कार लाइसेंस का प्रैक्टिकल ड्राइविंग टेस्ट: यार्ड टेस्ट के हिस्से, रोड पर एग्ज़ामिनर क्या देखता है, और आम ग़लतियाँ।
 - [Privacy policy](https://roadvisor-app.github.io/privacy.html)
 - Contact: roadvisor.app@gmail.com

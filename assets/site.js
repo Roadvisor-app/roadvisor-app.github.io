@@ -1,7 +1,8 @@
-// The road sign quiz on the start page.
+// The road sign quiz on the start page and the question quiz on the theory guide.
 const box = document.querySelector('#quiz');
 const data = JSON.parse(document.querySelector('#quiz-data').textContent);
 const sign = box.querySelector('.sign');
+const question = box.querySelector('.question');
 const answers = box.querySelector('.answers');
 const result = box.querySelector('.result');
 let index = 0;
@@ -19,6 +20,7 @@ function show(focus) {
   const q = data.questions[index];
   box.dataset.mood = 'ask';
   sign.src = q.image;
+  if (question) question.textContent = q.question;
   result.replaceChildren();
   const order = q.answers
     .map((_, i) => [Math.random(), i])
@@ -59,8 +61,17 @@ function pick(i) {
     show(true);
   });
   const total = data.score.replace('{correct}', score).replace('{total}', data.questions.length);
-  result.replaceChildren(why, ...(last ? [element('p', 'score', total)] : []), go);
-  go.focus({ preventScroll: true });
+  const end = [];
+  if (last) end.push(element('p', 'score', total));
+  if (last && data.more) {
+    const more = element('a', 'button', data.more.text);
+    more.href = data.more.href;
+    more.dataset.store = 'iphone';
+    go.classList.add('button-second');
+    end.push(more);
+  }
+  result.replaceChildren(why, ...end, go);
+  result.querySelector('.button').focus({ preventScroll: true });
 }
 
 show(false);
