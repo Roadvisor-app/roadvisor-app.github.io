@@ -68,10 +68,6 @@ h3 { font-size: 1.0625rem; font-weight: 700; }
 .hero-text { align-self: center; padding-block: 24px 130px; }
 .hero h1 { color: #fff; }
 .hero-text p { margin-top: 26px; max-width: 31em; font-size: 1.1875rem; font-weight: 700; }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 28px; margin-top: 34px; }
-.get .stores { margin-top: 0; }
-.scan { display: flex; align-items: center; gap: 14px; max-width: 250px; font-size: .9375rem; font-weight: 700; line-height: 1.35; }
-.scan img { padding: 9px; border-radius: 14px; background: #fff; }
 .pair { position: relative; min-height: 0; }
 .pair .phone { position: absolute; width: 62%; }
 .hero .phone { width: min(62%, calc((var(--tall) - 190px) * .47)); }
@@ -228,16 +224,13 @@ footer h2 { color: #fff; font-size: var(--big); max-width: 11em; }
 .stats button:hover { background: var(--mist); }
 .stats :focus-visible { outline-color: var(--gold); }
 
-@media (max-width: 1080px) {
-  .scan { display: none; }
-}
 @media (max-width: 860px) {
   .hero { min-height: 0; }
   .bar { padding-block: 16px; }
   .hero-main, .quiz, .split, .pro, .fine, .answers-list, .steps, .guide-cards { grid-template-columns: minmax(0, 1fr); }
   .hero-text { padding-block: 16px 0; }
   .hero-text p { font-size: 1.0625rem; margin-top: 18px; }
-  .get { margin-top: 26px; }
+  .stores { margin-top: 26px; }
   .phone { border-width: 7px 7px 0; border-radius: 30px 30px 0 0; }
   .phone img { border-radius: 23px 23px 0 0; }
   .pair { height: min(126vw, 600px); margin-top: 28px; max-width: 460px; width: 100%; margin-inline: auto; }
