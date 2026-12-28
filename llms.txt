@@ -26,7 +26,7 @@ Yes, you can download and use it for free with ads. Roadvisor Pro is one payment
 
 ### Can I get it for iPhone and Android?
 
-Roadvisor is in the App Store for iPhone and iPad. The Android version is in testing and will follow.
+Yes. Roadvisor is in the App Store for iPhone and iPad, and on Google Play for Android.
 
 ### Is Roadvisor an official government app?
 
@@ -35,6 +35,7 @@ No. Roadvisor is an independent app. It is not connected to or approved by RTA D
 ## Links
 
 - [App Store](https://apps.apple.com/app/id6846510449): download for iPhone and iPad
+- [Google Play](https://play.google.com/store/apps/details?id=com.uaedrivingprep.app): download for Android
 - [Website, English](https://roadvisor-app.github.io/)
 - [Website, Arabic](https://roadvisor-app.github.io/ar/)
 - [Website, Urdu](https://roadvisor-app.github.io/ur/)

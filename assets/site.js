@@ -64,11 +64,8 @@ function pick(i) {
   const end = [];
   if (last) end.push(element('p', 'score', total));
   if (last && data.more) {
-    const more = element('a', 'button', data.more.text);
-    more.href = data.more.href;
-    more.dataset.store = 'iphone';
     go.classList.add('button-second');
-    end.push(more);
+    end.push(element('p', 'more', data.more), document.querySelector('.stores').cloneNode(true));
   }
   result.replaceChildren(why, ...end, go);
   result.querySelector('.button').focus({ preventScroll: true });
