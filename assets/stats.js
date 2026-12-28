@@ -47,7 +47,7 @@ document.querySelector('.stats-change').addEventListener('click', () => {
 document.addEventListener('click', (e) => {
   const link = e.target.closest?.('a');
   if (!link) return;
-  if (link.dataset.store) count(`download_${link.dataset.store}`, { button_place: link.closest('footer') ? 'bottom' : 'top' });
+  if (link.dataset.store) count(`download_${link.dataset.store}`, { button_place: link.closest('footer') ? 'bottom' : link.closest('main') ? 'middle' : 'top' });
   else if (link.closest('.languages') && link.lang !== document.documentElement.lang) {
     // The next page sends it, because the browser can drop it when this page closes.
     if (on) try { sessionStorage.setItem('language', link.lang); } catch { /* private window */ }
