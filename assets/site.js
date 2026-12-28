@@ -72,3 +72,30 @@ function pick(i) {
 }
 
 show(false);
+
+// The guides row on the start page: the arrows move it by almost one screen.
+const row = document.querySelector('.guide-row');
+if (row) {
+  const arrows = document.querySelector('.arrows');
+  const [back, on] = arrows.children;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
+  const update = () => {
+    const space = row.scrollWidth - row.clientWidth;
+    const at = Math.abs(row.scrollLeft);
+    arrows.hidden = space < 4;
+    back.disabled = at < 4;
+    on.disabled = at > space - 4;
+  };
+  arrows.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const way = button === on ? 1 : -1;
+    const card = row.firstElementChild.offsetWidth + 16;
+    const step = Math.max(1, Math.floor(row.clientWidth / card) - 1) * card;
+    row.scrollBy({ left: way * rtl * step, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  row.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
