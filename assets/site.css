@@ -185,6 +185,13 @@ tbody tr:last-child > :nth-child(3) { border-radius: 0 0 20px 20px; }
 .about { padding-block: clamp(56px, 7vw, 100px); }
 .about > p, .book p { margin-top: 18px; max-width: 42em; font-size: 1.1875rem; }
 .about .list dd { max-width: 46em; }
+.questions { margin-top: 32px; max-width: 54em; }
+.questions details { border-top: 2px solid #d5d9e6; }
+.questions summary { padding-block: 18px; font-size: 1.1875rem; font-weight: 800; line-height: 1.4; cursor: pointer; }
+.questions summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.questions ul { padding-inline-start: 24px; }
+.questions p { margin-top: 12px; }
+.questions p:last-child { padding-bottom: 24px; }
 .mistake { display: block; margin-top: 4px; }
 .cta { padding-bottom: 0; }
 .cta p { margin-top: 18px; max-width: 34em; font-size: 1.1875rem; }
