@@ -1,0 +1,118 @@
+{
+  "cases": {
+    "down": {
+      "title": {
+        "en": "Fuel prices go down in {month}",
+        "ar": "أسعار الوقود تنخفض في {month}",
+        "ur": "{month} میں فیول کی قیمتیں کم",
+        "hi": "{month} में फ़्यूल की कीमतें कम हुईं"
+      },
+      "body": {
+        "en": "The fuel prices for {month} are out. They are lower than last month. Open Roadvisor to see the new prices.",
+        "ar": "صدرت أسعار الوقود لشهر {month}، وهي أقل من الشهر الماضي. افتح Roadvisor للاطلاع على الأسعار الجديدة.",
+        "ur": "{month} کے لیے فیول کی قیمتیں آ گئی ہیں۔ یہ پچھلے مہینے سے کم ہیں۔ نئی قیمتیں دیکھنے کے لیے Roadvisor کھولیں۔",
+        "hi": "{month} की फ़्यूल कीमतें आ गई हैं। ये पिछले महीने से कम हैं। नई कीमतें देखने के लिए Roadvisor खोलें।"
+      }
+    },
+    "up": {
+      "title": {
+        "en": "Fuel prices go up in {month}",
+        "ar": "أسعار الوقود ترتفع في {month}",
+        "ur": "{month} میں فیول کی قیمتیں زیادہ",
+        "hi": "{month} में फ़्यूल की कीमतें बढ़ीं"
+      },
+      "body": {
+        "en": "The fuel prices for {month} are out. They are higher than last month. Open Roadvisor to see the prices and plan your month.",
+        "ar": "صدرت أسعار الوقود لشهر {month}، وهي أعلى من الشهر الماضي. افتح Roadvisor للاطلاع على الأسعار والتخطيط لشهرك.",
+        "ur": "{month} کے لیے فیول کی قیمتیں آ گئی ہیں۔ یہ پچھلے مہینے سے زیادہ ہیں۔ قیمتیں دیکھنے اور مہینے کا حساب لگانے کے لیے Roadvisor کھولیں۔",
+        "hi": "{month} की फ़्यूल कीमतें आ गई हैं। ये पिछले महीने से ज़्यादा हैं। कीमतें देखने और अपने महीने की योजना बनाने के लिए Roadvisor खोलें।"
+      }
+    },
+    "same": {
+      "title": {
+        "en": "Fuel prices stay the same in {month}",
+        "ar": "أسعار الوقود دون تغيير في {month}",
+        "ur": "{month} میں فیول کی قیمتیں وہی",
+        "hi": "{month} में फ़्यूल की कीमतें वही रहीं"
+      },
+      "body": {
+        "en": "The fuel prices for {month} are out. They are the same as last month.",
+        "ar": "صدرت أسعار الوقود لشهر {month}، وهي نفس أسعار الشهر الماضي.",
+        "ur": "{month} کے لیے فیول کی قیمتیں آ گئی ہیں۔ یہ پچھلے مہینے جیسی ہیں۔",
+        "hi": "{month} की फ़्यूल कीमतें आ गई हैं। ये पिछले महीने जितनी ही हैं।"
+      }
+    },
+    "mixed": {
+      "title": {
+        "en": "New fuel prices for {month}",
+        "ar": "أسعار وقود جديدة لشهر {month}",
+        "ur": "{month} کے لیے فیول کی نئی قیمتیں",
+        "hi": "{month} की नई फ़्यूल कीमतें"
+      },
+      "body": {
+        "en": "The fuel prices for {month} are out. Some are higher and some are lower than last month. Open Roadvisor to see each price.",
+        "ar": "صدرت أسعار الوقود لشهر {month}، حيث ارتفع بعضها وانخفض بعضها مقارنةً بالشهر الماضي. افتح Roadvisor للاطلاع على سعر كل نوع.",
+        "ur": "{month} کے لیے فیول کی قیمتیں آ گئی ہیں۔ کچھ پچھلے مہینے سے زیادہ اور کچھ کم ہیں۔ ہر قیمت دیکھنے کے لیے Roadvisor کھولیں۔",
+        "hi": "{month} की फ़्यूल कीमतें आ गई हैं। कुछ पिछले महीने से ज़्यादा हैं और कुछ कम। हर कीमत देखने के लिए Roadvisor खोलें।"
+      }
+    }
+  },
+  "months": {
+    "en": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "ar": [
+      "يناير",
+      "فبراير",
+      "مارس",
+      "أبريل",
+      "مايو",
+      "يونيو",
+      "يوليو",
+      "أغسطس",
+      "سبتمبر",
+      "أكتوبر",
+      "نوفمبر",
+      "ديسمبر"
+    ],
+    "ur": [
+      "جنوری",
+      "فروری",
+      "مارچ",
+      "اپریل",
+      "مئی",
+      "جون",
+      "جولائی",
+      "اگست",
+      "ستمبر",
+      "اکتوبر",
+      "نومبر",
+      "دسمبر"
+    ],
+    "hi": [
+      "जनवरी",
+      "फ़रवरी",
+      "मार्च",
+      "अप्रैल",
+      "मई",
+      "जून",
+      "जुलाई",
+      "अगस्त",
+      "सितंबर",
+      "अक्टूबर",
+      "नवंबर",
+      "दिसंबर"
+    ]
+  }
+}

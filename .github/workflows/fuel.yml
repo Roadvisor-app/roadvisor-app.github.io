@@ -1,0 +1,63 @@
+# The fuel robot: reads the official monthly fuel prices of the UAE, checks them and
+# updates fuel.json. Made in the app project (tools/fuel_robot). Do not edit it here.
+name: Fuel prices
+on:
+  schedule:
+    # Every 2 hours from day 28 to the last day, every 4 hours on day 1 to 5 (UTC; UAE is +4).
+    - cron: '23 */2 28-31 * *'
+    - cron: '23 2,6,10,14,18 1-5 * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test only (saves nothing, sends nothing)'
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: fuel-prices
+  cancel-in-progress: false
+jobs:
+  fuel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write   # save fuel.json
+      pages: write      # put it online
+      id-token: write   # sign in to Firebase without a stored key
+    env:
+      TZ: Asia/Dubai
+      DRY_RUN: ${{ inputs.test && '1' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          git config user.name "Roadvisor fuel robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Read, check and save the prices
+        id: prices
+        run: node .github/fuel-robot/robot.mjs prices
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Sign in to Firebase
+        id: google
+        if: steps.prices.outputs.push == 'yes' || inputs.test
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/35160794660/locations/global/workloadIdentityPools/github/providers/website-repo
+          service_account: fuel-robot@roadvisor98.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 600s
+          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
+          create_credentials_file: false
+      - name: Send the 4 messages
+        if: steps.prices.outputs.push == 'yes' || inputs.test
+        run: node .github/fuel-robot/robot.mjs push
+        env:
+          FCM_TOKEN: ${{ steps.google.outputs.access_token }}
+      - name: Tell the owner if something is wrong
+        if: always() && steps.prices.outputs.alarm != ''
+        run: |
+          echo "::error::$ALARM"
+          exit 1
+        env:
+          ALARM: ${{ steps.prices.outputs.alarm }}
