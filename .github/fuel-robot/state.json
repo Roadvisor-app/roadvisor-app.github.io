@@ -1,9 +1,9 @@
 {
   "month": "2027-01",
   "push": {
-    "en": "sending",
-    "ar": "sending",
-    "ur": "sending",
-    "hi": "sending"
+    "en": "sent",
+    "ar": "sent",
+    "ur": "sent",
+    "hi": "sent"
   }
 }
