@@ -1,9 +1,10 @@
 // The fuel robot: reading the official news and deciding (no network, no files).
 // The robot runs on GitHub in the website repo (see docs/guides/FUEL_UPDATE_GUIDE.md).
 //
-// Rule: the prices are published only when the ENGLISH and the ARABIC article of the
-// Emirates News Agency (WAM) name the same month and the same 4 prices, and the ADNOC price
-// page does not show something else. In every other case nothing changes.
+// Rule (Farouk, 1 January 2027: speed first): the FIRST clear article of the Emirates News
+// Agency (WAM), English or Arabic, is enough. With one language the 4 prices must also pass
+// the check `usualGaps`. The other language is compared as soon as it is there. When WAM
+// articles differ, or ADNOC shows something else, nothing changes and the owner gets an alarm.
 import { GRADES, monthIndex, formatMonth, PRICE_MIN, PRICE_MAX } from './fuel.mjs';
 
 export const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -33,12 +34,6 @@ export function isLate(date, target) {
 export function isWatchDay(date) {
   const c = uaeClock(date);
   return c.day <= 5 || c.day >= new Date(Date.UTC(c.year, c.month, 0)).getUTCDate() - 1;
-}
-
-/** Push messages only from 08:00 to 20:59 in the UAE, never at night. */
-export function isPushHour(date) {
-  const { hour } = uaeClock(date);
-  return hour >= 8 && hour < 21;
 }
 
 const decodeXml = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -200,9 +195,20 @@ export function oddPrices(prices, previous) {
 }
 
 /**
+ * The official petrol prices always have the same distance: 98 is 10 to 13 fils over 95, and
+ * 95 is 6 to 9 fils over 91 (all 25 months from December 2024 to January 2027). A typing
+ * mistake in one petrol price breaks this.
+ */
+export const usualGaps = (p) => {
+  const a = fils(p.super98) - fils(p.special95);
+  const b = fils(p.special95) - fils(p.eplus91);
+  return a >= 10 && a <= 13 && b >= 6 && b <= 9;
+};
+
+/**
  * Decides. `en` and `ar`: lists of parsed articles for the target month. `adnoc`: prices or null.
  * `previous`: the month before in our file. Returns { kind, prices?, why }:
- *   ok       = safe to publish
+ *   ok       = safe to publish (`single`: only one language is there)
  *   wait     = not enough information yet
  *   conflict = the sources say different things
  */
@@ -213,7 +219,8 @@ export function decide({ en, ar, adnoc, previous }) {
   if (all.some((a) => !samePrices(a.prices, first))) {
     return { kind: 'conflict', why: `WAM articles differ: ${all.map((a) => priceText(a.prices)).join(' / ')}` };
   }
-  if (!en.length || !ar.length) return { kind: 'wait', why: `only the ${en.length ? 'English' : 'Arabic'} WAM article is there` };
+  const single = !en.length || !ar.length;
+  const only = `only the ${en.length ? 'English' : 'Arabic'} WAM article is there`;
   // ADNOC often shows the old month for some time, also after day 1. That stops nothing.
   if (adnoc && !samePrices(adnoc, first)) {
     const old = previous && samePrices(adnoc, previous);
@@ -221,7 +228,8 @@ export function decide({ en, ar, adnoc, previous }) {
   }
   const odd = oddPrices(first, previous);
   if (odd) return { kind: 'conflict', why: `strange prices: ${odd}` };
-  return { kind: 'ok', prices: first, why: `WAM English and Arabic agree${adnoc && samePrices(adnoc, first) ? ', ADNOC too' : ''}` };
+  if (single && !usualGaps(first)) return { kind: 'wait', why: `${only}, and the petrol prices do not have the usual distance: ${priceText(first)}` };
+  return { kind: 'ok', single, prices: first, why: `${single ? only : 'WAM English and Arabic agree'}${adnoc && samePrices(adnoc, first) ? ', ADNOC too' : ''}` };
 }
 
 /** The file text with the month added or corrected. The last 12 months stay. */

@@ -3,7 +3,7 @@
 //   node robot.mjs push     sends the 4 messages, one time per month
 // Settings (environment):
 //   DRY_RUN=1        prices: nothing is saved. push: Google checks the messages, no phone gets them
-//   WATCH_MINUTES=n  prices: on the important days look again every 3 minutes, for n minutes
+//   WATCH_MINUTES=n  prices: on the important days look again every minute, for n minutes
 //   FUEL_NOW=<date>  a different "now" (only with DRY_RUN=1)
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -20,7 +20,8 @@ const AGENT = 'RoadvisorFuelBot/1.0 (+https://roadvisor-app.github.io)';
 const LANGS = ['en', 'ar', 'ur', 'hi'];
 const DRY = process.env.DRY_RUN === '1';
 const WATCH = Number(process.env.WATCH_MINUTES || 0) * 60000;
-const PAUSE = 3 * 60000;
+const PAUSE = 60000;
+const CONFIRM = 3 * 3600000; // so long the robot waits for the other language
 let NOW = DRY && process.env.FUEL_NOW ? new Date(process.env.FUEL_NOW) : new Date();
 if (Number.isNaN(NOW.getTime())) throw new Error('FUEL_NOW is not a date');
 
@@ -58,8 +59,8 @@ async function wam(lang, target, previous) {
   const c = core.uaeClock(NOW);
   const monthUrl = (i) => `https://www.wam.ae/sitemap/news/${lang}/${Math.floor(i / 12)}/${String((i % 12) + 1).padStart(2, '0')}/${file}.xml`;
   const lists = [`https://www.wam.ae/${lang}/sitemap/news.xml`];
-  // The month lists are big: when watching, only every 5th time.
-  if (round % 5 === 0) {
+  // The month lists are big: when watching, only every 15th time.
+  if (round % 15 === 0) {
     lists.push(monthUrl(idx - 1));
     if (c.year * 12 + c.month - 1 >= idx) lists.push(monthUrl(idx));
   }
@@ -111,14 +112,14 @@ async function buildSite() {
 }
 
 /** Waits until the public file (the address the app uses) shows the month with these prices. */
-async function waitLive(month, prices, tries = 48) {
+async function waitLive(month, prices, tries = 120) {
   for (let i = 0; i < tries; i++) {
     try {
       const { errors, data } = checkFuelFile(await get(LIVE), NOW);
       const m = errors.length ? null : data.months.find((x) => x.month === month);
       if (m && core.samePrices(m, prices)) return true;
     } catch (e) { console.log(`  ${e.message}`); }
-    if (i < tries - 1) await sleep(15000);
+    if (i < tries - 1) await sleep(5000);
   }
   return false;
 }
@@ -152,12 +153,15 @@ async function look() {
     }
   }
   let adnoc = null;
-  try {
+  if (en.length || ar.length) try {
     const a = core.parseAdnoc(await get('https://www.adnocdistribution.ae/en/consumer-fuel'));
     if (a.prices) { adnoc = a.prices; say(`ADNOC now: ${core.priceText(adnoc)}`); } else console.log(`  ADNOC: ${a.reason}`);
   } catch (e) { console.log(`  ADNOC: ${e.message}`); }
 
-  const d = core.decide({ en, ar, adnoc, previous: prev });
+  let d = core.decide({ en, ar, adnoc, previous: prev });
+  // The other language is there, but it does not have all 4 prices of the first one.
+  const clash = d.kind === 'ok' && unread.find((u) => !core.confirm({ ...u, numbers: u.numbers.filter((n) => core.priceText(d.prices).includes(n)) }, d.prices, prev));
+  if (clash) d = { kind: 'conflict', why: `the other language seems to have other prices: ${clash.link}` };
   say(`Decision: ${d.kind} - ${d.why}`);
   let alarm = '';
   let pushOk = false;
@@ -167,7 +171,7 @@ async function look() {
     const first = Math.min(...[...en, ...ar].map((x) => new Date(x.published).getTime()));
     if (have) { /* nothing is missing */ }
     else if (unread.length) alarm = `WAM has the news for ${target}, but the robot cannot read the prices (${unread[0].reason}): ${unread[0].link}`;
-    else if (NOW - first > 3 * 3600000) alarm = `Only one language has the prices for ${target} since 3 hours. ${d.why}`;
+    else if (NOW - first > CONFIRM) alarm = `The prices for ${target} are not online since 3 hours. ${d.why}`;
     else if (late) alarm = `The prices for ${target} are missing. ${d.why}`;
   } else if (have && core.samePrices(have, d.prices)) {
     say('Our file is correct.');
@@ -203,7 +207,9 @@ async function look() {
   if (s.month === target && LANGS.some((l) => s.push[l] === 'sending')) {
     alarm ||= `It is not clear if every message for ${target} was sent (see state.json). The robot does not send again.`;
   }
-  return { alarm, push: pushOk && open && core.isPushHour(NOW), open: open || !readFile().months.some((m) => m.month === target) };
+  // Published from one language: stay awake to compare the other one.
+  const check = !!d.single && NOW - new Date((en[0] ?? ar[0]).published) < CONFIRM;
+  return { alarm, push: pushOk && open, check, open: open || check || !readFile().months.some((m) => m.month === target) };
 }
 
 /** Looks one time, or again and again on the important days until the work is done. */
@@ -220,6 +226,8 @@ async function prices() {
       try { git('pull', '--ff-only', '-q', 'origin', 'main'); } catch { console.log('  git pull did not work'); }
     }
   }
+  // The next run waits until this one has sent the messages. It compares the other language.
+  if (r.push && r.check && WATCH) output('next', 'yes');
   output('push', r.push ? 'yes' : 'no');
   output('alarm', r.alarm);
   if (r.alarm) say(`ALARM: ${r.alarm}`);
@@ -227,7 +235,7 @@ async function prices() {
 
 /** The body Google gets for one language. The same fields as in the Firebase console. */
 export function messageFor(lang, text) {
-  return { topic: `fuel_${lang}`, notification: { title: text.title, body: text.body }, data: { open: 'fuel' } };
+  return { topic: `fuel_${lang}`, notification: { title: text.title, body: text.body }, data: { open: 'fuel' }, android: { priority: 'HIGH' }, apns: { headers: { 'apns-priority': '10' } } };
 }
 
 async function sendOne(message, validateOnly) {
