@@ -23,10 +23,16 @@ export function targetMonth(date) {
   return formatMonth(c.year * 12 + c.month - 1 + (c.day >= 25 ? 1 : 0));
 }
 
-/** After 14:00 on day 1 the new prices must be there. */
+/** WAM wrote on the last day of the month in all months we know. From 08:00 on day 1 it is late. */
 export function isLate(date, target) {
   const c = uaeClock(date);
-  return c.year * 12 + c.month - 1 >= monthIndex(target) && (c.day > 1 || c.hour >= 14);
+  return c.year * 12 + c.month - 1 >= monthIndex(target) && (c.day > 1 || c.hour >= 8);
+}
+
+/** The days on which the robot looks every few minutes: the last 2 days of a month and day 1 to 5. */
+export function isWatchDay(date) {
+  const c = uaeClock(date);
+  return c.day <= 5 || c.day >= new Date(Date.UTC(c.year, c.month, 0)).getUTCDate() - 1;
 }
 
 /** Push messages only from 08:00 to 20:59 in the UAE, never at night. */
@@ -46,76 +52,118 @@ export function findArticles(xml, lang) {
     const loc = decodeXml(/<loc>([^<]+)<\/loc>/.exec(block)?.[1]?.trim() ?? '');
     const title = decodeXml(/<news:title>([^<]*)/.exec(block)?.[1] ?? '');
     if (!loc.startsWith(`https://www.wam.ae/${lang}/article/`)) continue;
+    // Every title with a fuel word is opened. The article text decides, not the title.
     const hit = lang === 'en'
-      ? /\b(fuel|petrol|diesel|gasoline)\b/i.test(title) && /\bprices?\b/i.test(title)
-      : /سعار|سعر/.test(title) && /وقود|جازولين|بنزين|ديزل/.test(title);
+      ? /\b(fuel|petrol|diesel|gasoline)\b/i.test(title)
+      : /وقود|محروقات|جازولين|بنزين|ديزل/.test(title);
     if (hit) out.push(loc);
   }
   return [...new Set(out)];
 }
 
+// Only letters, digits, "." and "%" stay. So brackets, quotes, dots, dashes, colons or list
+// signs around a name can never stop the reading. Arabic letters get one common form.
 const plain = (s) => s
   .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
-  .replace(/٫/g, '.')
-  .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u0640]/g, '')
-  .replace(/["'“”„‘’«»`´()]/g, ' ')
-  .replace(/[\s\u00a0]+/g, ' ');
+  .replace(/٪/g, '%')
+  .replace(/[\p{M}\p{Cf}\u0640]/gu, '')
+  .replace(/[أإآٱ]/g, 'ا')
+  .replace(/(\d)[٫,،](\d\d)(?!\d)/g, '$1.$2')
+  .replace(/[^\p{L}\p{N}.%]+/gu, ' ')
+  .replace(/(\p{L})(?=\d)|(\d)(?=\p{L})/gu, '$1$2 ')
+  .replace(/\.(?!\d)|(?<!\d)\./g, ' ')
+  .replace(/ +/g, ' ');
 
-const PRICE = String.raw`(\d{1,2}\.\d{2})(?![\d%])`;
-const SEP = String.raw`\s*(?:[:：\-–—]\s*)?`;
-const EN_PRICE = {
-  super98: `Super\\s*98${SEP}(?:at\\s+)?(?:AED|Dhs?\\.?)\\s*${PRICE}`,
-  special95: `Special\\s*95${SEP}(?:at\\s+)?(?:AED|Dhs?\\.?)\\s*${PRICE}`,
-  eplus91: `E-?\\s?Plus\\s*91${SEP}(?:at\\s+)?(?:AED|Dhs?\\.?)\\s*${PRICE}`,
-  diesel: `Diesel${SEP}(?:at\\s+)?(?:AED|Dhs?\\.?)\\s*${PRICE}`,
+const NAMES = {
+  super98: /(?<![\d.])98(?![\d.%]| %)/g,
+  special95: /(?<![\d.])95(?![\d.%]| %)/g,
+  eplus91: /(?<![\d.])91(?![\d.%]| %)/g,
+  diesel: /\bdiesel\b|ديزل/gi,
 };
-const AR_PRICE = {
-  super98: `سوبر\\s*98${SEP}${PRICE}\\s*در[ا]?هم`,
-  special95: `خصوصي\\s*95${SEP}${PRICE}\\s*در[ا]?هم`,
-  eplus91: `[إا]ي\\s*بلس\\s*91${SEP}${PRICE}\\s*در[ا]?هم`,
-  diesel: `ديزل${SEP}${PRICE}\\s*در[ا]?هم`,
-};
+// A price has 2 decimals. A number with a percent word behind it is not a price.
+const PRICES = /(?<![\d.])\d{1,2}\.\d{2}(?![\d.]| ?%| per ?cent| في الم| بالم)/gi;
+const pricesIn = (text) => [...text.matchAll(PRICES)].map((m) => m[0]);
+
+/**
+ * The price of each grade: the price after its name and before the next name (or, when that
+ * does not work, the price before its name). `previous`: last month's prices; an article may
+ * name them too. Each grade must have exactly one price, else { reason }.
+ */
+function readPrices(text, previous) {
+  const marks = GRADES.flatMap((g) => [...text.matchAll(NAMES[g])].map((m) => ({ g, from: m.index, to: m.index + m[0].length })))
+    .sort((a, b) => a.from - b.from);
+  const read = (after) => {
+    const prices = {};
+    for (const g of GRADES) {
+      const found = new Set();
+      marks.forEach((m, i) => {
+        if (m.g !== g) return;
+        const part = after ? text.slice(m.to, marks[i + 1]?.from) : text.slice(marks[i - 1]?.to ?? 0, m.from);
+        for (const p of pricesIn(part)) found.add(p);
+      });
+      if (found.size === 2 && previous) found.delete(previous[g].toFixed(2));
+      if (found.size !== 1) return { reason: `${g}: ${found.size ? `more than one price (${[...found].join(', ')})` : 'no price found'}` };
+      prices[g] = Number([...found][0]);
+      if (!inRange(prices[g])) return { reason: `${g}: ${prices[g]} is not a possible price` };
+    }
+    return { prices };
+  };
+  const first = read(true);
+  if (first.prices) return first;
+  const second = read(false);
+  // The second way is used only when it gives the usual order of the petrol prices.
+  return second.prices && !oddPrices(second.prices, previous) ? second : first;
+}
 
 const inRange = (p) => p >= PRICE_MIN && p <= PRICE_MAX;
 
 /**
- * Reads one WAM article. Returns { month, prices } or { reason } when it is not a clear
- * UAE fuel price article. Each grade must have exactly one price.
+ * Reads one WAM article. Returns { month, prices, published }, or { reason } when it is not a
+ * clear UAE fuel price article. When it is the right article but the prices cannot be read,
+ * the answer has { reason, month, numbers, published }: see `confirm`.
  */
-export function parseArticle(html, lang) {
+export function parseArticle(html, lang, previous = null) {
   const raw = /"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")/.exec(html)?.[1];
   if (!raw) return { reason: 'no article text' };
   let body;
   try { body = plain(JSON.parse(raw)); } catch { return { reason: 'the article text is damaged' }; }
   const ours = lang === 'en'
-    ? /(UAE Fuel Price Committee|(Gasoline|Petrol) and Diesel Prices? Follow-up Committee)/i
-    : /لجنة متابعة أسعار/;
-  if (!ours.test(body)) return { reason: 'not from the UAE fuel price committee' };
+    ? /UAE Fuel Prices? Committee|(Gasoline|Petrol|Fuel) (and Diesel )?Prices? Follow ?up Committee/i.test(body)
+      || (/\bUAE\b|Emirates/.test(body) && /E ?Plus 91/i.test(body))
+    : /لجنة (متابعة )?اسعار/.test(body) || (/الامارات|الدولة/.test(body) && /اي ?بلس 91/.test(body));
+  if (!ours) return { reason: 'not from the UAE fuel price committee' };
 
-  const names = lang === 'en' ? EN_MONTHS : AR_MONTHS;
-  const monthRe = new RegExp(lang === 'en'
-    ? `\\bprices? for (?:the month of )?(${names.join('|')}),? (20\\d\\d)\\b`
-    : `لشهر (${names.join('|').replace('أبريل', '[أإا]بريل')}) (20\\d\\d)`, 'gi');
-  const months = new Set();
-  for (const m of body.matchAll(monthRe)) {
-    const key = m[1].toLowerCase().replace(/^[إا]بريل$/, 'أبريل');
-    months.add(formatMonth(Number(m[2]) * 12 + names.findIndex((n) => n.toLowerCase() === key)));
-  }
-  if (months.size !== 1) return { reason: `the month is not clear (${[...months].join(', ') || 'none'})` };
-
-  const prices = {};
-  for (const g of GRADES) {
-    const found = new Set([...body.matchAll(new RegExp((lang === 'en' ? EN_PRICE : AR_PRICE)[g], 'gi'))].map((m) => m[1]));
-    if (found.size !== 1) return { reason: `${g}: ${found.size ? `more than one price (${[...found].join(', ')})` : 'no price found'}` };
-    prices[g] = Number([...found][0]);
-    if (!inRange(prices[g])) return { reason: `${g}: ${prices[g]} is not a possible price` };
-  }
-  const published = /"datePublished"\s*:\s*"([^"]+)"/.exec(html)?.[1];
+  const published = (/"datePublished"\s*:\s*"([^"]+)"/.exec(html) ?? /article:published_time"[^>]*content="([^"]+)"/.exec(html))?.[1];
   const at = published ? new Date(published) : null;
   if (!at || Number.isNaN(at.getTime())) return { reason: 'no date' };
-  const month = [...months][0];
-  if (targetMonth(at) !== month) return { reason: `an article of ${published} for ${month}` };
-  return { month, prices, published };
+  // The date of the article gives the month. The text must name this month, not another one.
+  const month = targetMonth(at);
+  const idx = monthIndex(month);
+  const names = lang === 'en' ? EN_MONTHS : AR_MONTHS.map((n) => n.replace(/[أإ]/g, 'ا'));
+  const years = [...body.matchAll(new RegExp(`(?<!\\p{L})${names[idx % 12]}(?!\\p{L})(?: (20\\d\\d))?`, 'gu'))].map((m) => m[1]);
+  if (!years.some((y) => !y || Number(y) === Math.floor(idx / 12))) return { reason: `an article of ${published}, but it does not name ${month}` };
+  const priced = new RegExp(lang === 'en'
+    ? `\\b[Pp]rices? for (?:the month of )?(${names.join('|')}) (20\\d\\d)`
+    : `اسعار الوقود لشهر (${names.join('|')}) (20\\d\\d)`, 'g');
+  for (const m of body.matchAll(priced)) {
+    const i = Number(m[2]) * 12 + names.indexOf(m[1]);
+    if (i !== idx && i !== idx - 1) return { reason: `the month is not clear (${formatMonth(i)}, ${month})` };
+  }
+
+  const r = readPrices(body, previous);
+  return r.prices ? { month, prices: r.prices, published } : { ...r, month, published, numbers: [...new Set(pricesIn(body))] };
+}
+
+/**
+ * The right article in the other language, with a text form the robot cannot read: it still
+ * confirms the prices when all 4 are in its text and it has no other price (only last month's).
+ */
+export function confirm(article, prices, previous) {
+  if (!article.numbers) return null;
+  const want = GRADES.map((g) => prices[g].toFixed(2));
+  const old = previous ? GRADES.map((g) => previous[g].toFixed(2)) : [];
+  const ok = want.every((p) => article.numbers.includes(p)) && article.numbers.every((p) => want.includes(p) || old.includes(p));
+  return ok ? { month: article.month, prices, published: article.published } : null;
 }
 
 /** The 4 prices on the ADNOC page, or { reason }. The page does not name a month. */
@@ -158,7 +206,7 @@ export function oddPrices(prices, previous) {
  *   wait     = not enough information yet
  *   conflict = the sources say different things
  */
-export function decide({ en, ar, adnoc, previous, adnocLate = false }) {
+export function decide({ en, ar, adnoc, previous }) {
   const all = [...en, ...ar];
   if (!all.length) return { kind: 'wait', why: 'WAM has no article for this month yet' };
   const first = all[0].prices;
@@ -166,11 +214,10 @@ export function decide({ en, ar, adnoc, previous, adnocLate = false }) {
     return { kind: 'conflict', why: `WAM articles differ: ${all.map((a) => priceText(a.prices)).join(' / ')}` };
   }
   if (!en.length || !ar.length) return { kind: 'wait', why: `only the ${en.length ? 'English' : 'Arabic'} WAM article is there` };
-  // Before day 1 ADNOC still shows the old month. That is normal.
+  // ADNOC often shows the old month for some time, also after day 1. That stops nothing.
   if (adnoc && !samePrices(adnoc, first)) {
     const old = previous && samePrices(adnoc, previous);
     if (!old) return { kind: 'conflict', why: `WAM: ${priceText(first)}. ADNOC: ${priceText(adnoc)}` };
-    if (adnocLate) return { kind: 'conflict', why: `the month has started, but ADNOC still shows the old prices: ${priceText(adnoc)}` };
   }
   const odd = oddPrices(first, previous);
   if (odd) return { kind: 'conflict', why: `strange prices: ${odd}` };

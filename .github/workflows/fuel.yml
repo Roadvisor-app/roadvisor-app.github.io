@@ -3,9 +3,11 @@
 name: Fuel prices
 on:
   schedule:
-    # Every 2 hours from day 28 to the last day, every 4 hours on day 1 to 5 (UTC; UAE is +4).
+    # These times only START the robot (GitHub is often hours late). On the last 2 days of the
+    # month and day 1 to 5 a run stays awake, looks every 3 minutes and starts the next run.
+    - cron: '23 */2 27 2 *'
     - cron: '23 */2 28-31 * *'
-    - cron: '23 2,6,10,14,18 1-5 * *'
+    - cron: '23 */2 1-5 * *'
   workflow_dispatch:
     inputs:
       test:
@@ -20,8 +22,9 @@ jobs:
   fuel:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 355
     permissions:
+      actions: write    # start the next run
       contents: write   # save fuel.json
       pages: write      # put it online
       id-token: write   # sign in to Firebase without a stored key
@@ -36,6 +39,12 @@ jobs:
       - name: Read, check and save the prices
         id: prices
         run: node .github/fuel-robot/robot.mjs prices
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCH_MINUTES: ${{ inputs.test && '0' || '315' }}
+      - name: Start the next run
+        if: steps.prices.outputs.next == 'yes'
+        run: gh workflow run fuel.yml -R "$GITHUB_REPOSITORY" --ref main -f test=false
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Sign in to Firebase
