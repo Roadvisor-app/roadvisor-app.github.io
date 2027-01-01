@@ -71,7 +71,8 @@ jobs:
         run: node .github/fuel-robot/robot.mjs push
         env:
           FCM_TOKEN: ${{ steps.google.outputs.access_token }}
-          TEST_DEVICE: ${{ inputs.test && inputs.device || '' }}
+          # Only yes/no here: the log is public. The robot reads the address from the run's own input file.
+          TEST_DEVICE: ${{ inputs.test && inputs.device && 'input' || '' }}
           TEST_LANG: ${{ inputs.lang }}
       - name: Tell the owner if something is wrong
         if: always() && steps.prices.outputs.alarm != ''

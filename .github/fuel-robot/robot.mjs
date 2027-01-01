@@ -264,14 +264,15 @@ async function push() {
   for (const l of LANGS) await sendOne(messageFor(l, texts[l]), true);
   say(`Google accepts the 4 messages (${fuelCase(prev, next)}, ${next.month}): "${texts.en.title}"`);
   if (DRY && process.env.TEST_DEVICE) {
+    const device = process.env.TEST_DEVICE === 'input' ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).inputs.device : process.env.TEST_DEVICE;
     const lang = LANGS.includes(process.env.TEST_LANG) ? process.env.TEST_LANG : 'en';
     const { topic, ...rest } = messageFor(lang, texts[lang]);
     // New app versions have an installation ID, old ones a token. Google refuses the wrong kind.
     const answers = [];
     for (const kind of ['fid', 'token']) {
-      try { await sendOne({ [kind]: process.env.TEST_DEVICE, ...rest }, false); return say(`TEST: sent to one device (${kind}, ${lang}).`); } catch (e) { answers.push(`${kind}: ${e.message}`); }
+      try { await sendOne({ [kind]: device, ...rest }, false); return say(`TEST: sent to one device (${kind}, ${lang}).`); } catch (e) { answers.push(`${kind}: ${e.message}`); }
     }
-    throw new Error(answers.join(' / ').replaceAll(process.env.TEST_DEVICE, '<device>'));
+    throw new Error(answers.join(' / ').replaceAll(device, '<device>'));
   }
   if (DRY) return say('TEST: no phone gets a message.');
 
