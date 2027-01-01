@@ -3,6 +3,7 @@
 //   node robot.mjs push     sends the 4 messages, one time per month
 // Settings (environment):
 //   DRY_RUN=1        prices: nothing is saved. push: Google checks the messages, no phone gets them
+//   TEST_DEVICE=id   push with DRY_RUN=1: sends the real text to this ONE device (app language: TEST_LANG)
 //   WATCH_MINUTES=n  prices: on the important days look again every minute, for n minutes
 //   FUEL_NOW=<date>  a different "now" (only with DRY_RUN=1)
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
@@ -262,6 +263,16 @@ async function push() {
   // First Google checks all 4 messages without sending. One bad message stops everything.
   for (const l of LANGS) await sendOne(messageFor(l, texts[l]), true);
   say(`Google accepts the 4 messages (${fuelCase(prev, next)}, ${next.month}): "${texts.en.title}"`);
+  if (DRY && process.env.TEST_DEVICE) {
+    const lang = LANGS.includes(process.env.TEST_LANG) ? process.env.TEST_LANG : 'en';
+    const { topic, ...rest } = messageFor(lang, texts[lang]);
+    // New app versions have an installation ID, old ones a token. Google refuses the wrong kind.
+    const answers = [];
+    for (const kind of ['fid', 'token']) {
+      try { await sendOne({ [kind]: process.env.TEST_DEVICE, ...rest }, false); return say(`TEST: sent to one device (${kind}, ${lang}).`); } catch (e) { answers.push(`${kind}: ${e.message}`); }
+    }
+    throw new Error(answers.join(' / ').replaceAll(process.env.TEST_DEVICE, '<device>'));
+  }
   if (DRY) return say('TEST: no phone gets a message.');
 
   // "sending" is saved before the message goes out. If something breaks in between, the

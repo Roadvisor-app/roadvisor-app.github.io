@@ -14,6 +14,14 @@ on:
         description: 'Test only (saves nothing, sends nothing)'
         type: boolean
         default: true
+      device:
+        description: 'With test: send the message to this ONE device (Firebase installation ID)'
+        type: string
+        default: ''
+      lang:
+        description: 'Language of the device test (en, ar, ur, hi)'
+        type: string
+        default: 'en'
 permissions: {}
 concurrency:
   group: fuel-prices
@@ -63,6 +71,8 @@ jobs:
         run: node .github/fuel-robot/robot.mjs push
         env:
           FCM_TOKEN: ${{ steps.google.outputs.access_token }}
+          TEST_DEVICE: ${{ inputs.test && inputs.device || '' }}
+          TEST_LANG: ${{ inputs.lang }}
       - name: Tell the owner if something is wrong
         if: always() && steps.prices.outputs.alarm != ''
         run: |
