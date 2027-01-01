@@ -58,7 +58,7 @@ const plain = (s) => s
   .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
   .replace(/٫/g, '.')
   .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u0640]/g, '')
-  .replace(/["'“”„‘’«»`´]/g, ' ')
+  .replace(/["'“”„‘’«»`´()]/g, ' ')
   .replace(/[\s\u00a0]+/g, ' ');
 
 const PRICE = String.raw`(\d{1,2}\.\d{2})(?![\d%])`;
